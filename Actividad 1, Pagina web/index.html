@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi página web</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 1em 0;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #444;
+            color: white;
+            padding: 0.5em 0;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5em 1em;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            background-color: #555;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background-color: white;
+            padding: 20px;
+             padding-bottom: 100px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1em 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1em;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        #acerca p {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        img {
+            float: right;
+            margin-left: 20px;
+            max-width: 300px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Actividad 1 - Desarrollo Web </h1>
+    </header>
+
+    <nav>
+        <a onclick="mostrarSeccion('home')">Home</a>
+        <a onclick="mostrarSeccion('estudiantes')">Estudiantes</a>
+        <a onclick="mostrarSeccion('admin')">Administradores</a>
+        <a onclick="mostrarSeccion('acerca')">Acerca de</a>
+    </nav>
+
+    <div class="container">
+        <div id="home">
+            <img src="logo_umg.png" alt="Logo UMG">
+            <h2>Bienvenido!</h2>
+            <p>Esta es la página principal donde encontrarás información acerca de los estudiantes asignados, los administradores encargados de la página y datos personales del estudiante.</p>
+        </div>
+
+        <div id="estudiantes" class="hidden">
+            <h2>Lista de Estudiantes</h2>
+            <table>
+                <tr><th>Carnet</th><th>Nombre</th></tr>
+                <tr><td>1</td><td>Emma Watson</td></tr>
+                <tr><td>2</td><td>Robert Downey Jr.</td></tr>
+                <tr><td>3</td><td>Taylor Swift</td></tr>
+                <tr><td>4</td><td>Keanu Reeves</td></tr>
+                <tr><td>5</td><td>Ariana Grande</td></tr>
+                <tr><td>6</td><td>Tom Holland</td></tr>
+                <tr><td>7</td><td>Beyoncé Knowles</td></tr>
+                <tr><td>8</td><td>Leonardo DiCaprio</td></tr>
+                <tr><td>9</td><td>Selena Gomez</td></tr>
+                <tr><td>10</td><td>Chris Evans</td></tr>
+            </table>
+        </div>
+
+        <div id="admin" class="hidden">
+            <h2>Administradores</h2>
+            <table>
+                <tr><th>Carnet</th><th>Nombre</th></tr>
+                <tr><td>1</td><td>Elon Musk</td></tr>
+                <tr><td>2</td><td>Jeff Bezos</td></tr>
+                <tr><td>3</td><td>Bill Gates</td></tr>
+            </table>
+        </div>
+
+        <div id="acerca" class="hidden">
+            <p>Leslie Lourdes B. Velásquez Canel</p>
+            <p>Carne: 0910 21 1605</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Mi Página Web</p>
+    </footer>
+
+    <script>
+        function mostrarSeccion(seccionId) {
+            const secciones = ['home', 'estudiantes', 'admin', 'acerca'];
+            secciones.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(seccionId).classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
